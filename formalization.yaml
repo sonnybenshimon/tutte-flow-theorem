@@ -89,11 +89,15 @@ automation:
 
 fidelity:
   divergences: >-
-    (1) Stated for finite SimpleGraph (no loops or parallel edges) rather than
-    general multigraphs as in Tutte (1950, 1954). Note that for nowhere-zero
-    flow existence (k >= 1), loops can independently carry flow 1 and parallel
-    edges can be subdivided into simple paths, though the flow polynomial of a
-    multigraph differs from that of its subdivision. (2) Uses the equivalent
+    (1) The Lean theorems are formulated directly for finite simple graphs
+    (Mathlib SimpleGraph, without loops or parallel edges) rather than general
+    multigraphs as in Tutte (1950, 1954). In the multigraph setting, subdividing
+    parallel edges into simple paths preserves the flow polynomial (flow
+    conservation at each degree-two vertex induces a bijection on nowhere-zero
+    H-flows for every finite abelian group H), while deleting a loop removes a
+    factor of (X - 1) from the flow polynomial: for k >= 2 each loop can
+    independently carry any nonzero flow value (such as 1), whereas at k = 1
+    only an edgeless graph admits a nowhere-zero 1-flow. (2) Uses the equivalent
     orientation-free skew-symmetric representation f : V -> V -> H (or Z) with
     f u v = -f v u rather than fixing an arbitrary orientation of the edge set.
 
