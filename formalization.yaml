@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Tutte's Flow Polynomial and Group-Invariance Theorem"
+  description: >-
+    A Lean 4 formalization of Tutte's 1950/1954 theorems on nowhere-zero flows
+    of finite simple graphs: (1) the space of all H-flows on G for any finite
+    abelian group H has cardinality |H|^nu(G), where nu(G) = |E(G)| + c(G) - |V(G)|
+    is the cycle rank; (2) evaluating the flow polynomial
+    P_G(X) = sum_{A subseteq E(G)} (-1)^|A| X^{nu(G \ A)} at |H| counts the exact
+    number of nowhere-zero H-flows on G, implying that this count depends only on
+    |H|; and (3) for every finite abelian group H, G admits a nowhere-zero H-flow
+    if and only if G admits an integer nowhere-zero |H|-flow.
+  authors:
+    - "Sonny Ben-Shimon"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sonny Ben-Shimon"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C21", "05C31"]
+
+sources:
+  - title: "On the imbedding of linear graphs in surfaces"
+    authors:
+      - "W. T. Tutte"
+    id: "https://doi.org/10.1112/plms/s2-51.6.474"
+    type: "article"
+    location: "Proc. London Math. Soc. (2) 51 (1950), 474-483"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "A contribution to the theory of chromatic polynomials"
+    authors:
+      - "W. T. Tutte"
+    id: "https://doi.org/10.4153/CJM-1954-010-9"
+    type: "article"
+    location: "Canad. J. Math. 6 (1954), 80-91"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Graph Theory (Chapter 6: Flows, Theorems 6.3.1 and 6.3.3)"
+    authors:
+      - "Reinhard Diestel"
+    type: "book"
+    location: "Springer Graduate Texts in Mathematics 173, Chapter 6"
+    relationship: "adapts"
+    note: "Uses the cycle-rank / inclusion-exclusion proof for the flow polynomial and the imbalance-minimization lifting proof for ZMod k -> Z."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes nowhere-zero integer k-flows, nowhere-zero H-flows for arbitrary
+    finite abelian groups H, the flow polynomial P_G(X) in Z[X], Tutte's flow
+    polynomial counting theorem, cardinality invariance across finite abelian
+    groups of equal order, Tutte's lifting theorem between ZMod k-flows and
+    integer k-flows, and the full equivalence H-NZF <-> |H|-NZF on finite
+    Mathlib SimpleGraphs. Restricted to finite simple graphs rather than general
+    multigraphs (see fidelity.divergences).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Antigravity"
+      tool_setup: "Google Antigravity agent with VS Code and leanprover.lean4 extension"
+      cost:
+        wall_time: "~1 hour"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        Human author directed the mathematical problem selection, definitions
+        (orientation-free skew-symmetric flows, flow polynomial via cycle rank),
+        and review of all statements; the agent drafted and iteratively debugged
+        the Lean 4 proofs against lake build and Comparator.
+  spend_usd: "not tracked"
+  notes: >-
+    Interactive human-directed, agent-assisted Lean 4 formalization. All proofs
+    are mechanically checked by Lean 4 and Comparator with no sorrys and only
+    standard axioms (propext, Quot.sound, Classical.choice).
+
+fidelity:
+  divergences: >-
+    (1) Stated for finite SimpleGraph (no loops or parallel edges) rather than
+    general multigraphs as in Tutte (1950, 1954). Note that for nowhere-zero
+    flow existence (k >= 1), loops can independently carry flow 1 and parallel
+    edges can be subdivided into simple paths, though the flow polynomial of a
+    multigraph differs from that of its subdivision. (2) Uses the equivalent
+    orientation-free skew-symmetric representation f : V -> V -> H (or Z) with
+    f u v = -f v u rather than fixing an arbitrary orientation of the edge set.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Sonny Ben-Shimon"
+  notes: >-
+    Statements in Challenge.lean and all definitions were audited manually by
+    the author against standard textbook formulations (Tutte 1950/1954,
+    Diestel Ch. 6) and mechanically verified via lake build and Comparator.
+
+alignment:
+  namespace: "TutteFlowTheorem"
+  statements:
+    - source: "Flow-space cardinality |Flow(G, H)| = |H|^nu(G)"
+      lean: "TutteFlowTheorem.card_groupFlow_eq_pow_cycleRank"
+      module: "Solution"
+      status: "proved"
+      note: "Proved by strong induction on |E(G)| splitting into bridge and non-bridge edge deletions."
+    - source: "Tutte (1954) / Diestel Thm 6.3.1: Flow polynomial counts nowhere-zero H-flows"
+      lean: "TutteFlowTheorem.eval_flowPolynomial_card"
+      module: "Solution"
+      status: "proved"
+      note: "Proved via inclusion-exclusion over edge subsets A subseteq E(G) using cycleRank."
+    - source: "Tutte (1950, 1954): Cardinality invariance of nowhere-zero H-flow count"
+      lean: "TutteFlowTheorem.card_nowhereZeroGroupFlow_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Immediate corollary of eval_flowPolynomial_card."
+    - source: "Tutte (1950) / Diestel Thm 6.3.3: ZMod k-NZF <-> integer k-NZF"
+      lean: "TutteFlowTheorem.hasNowhereZeroGroupFlow_zmod_iff_hasNowhereZeroFlow"
+      module: "Solution"
+      status: "proved"
+      note: "Proved by minimizing total vertex imbalance over bounded integer lifts and augmenting along positive-flow paths."
+    - source: "Tutte (1950): H-NZF <-> integer |H|-NZF for any finite abelian group H"
+      lean: "TutteFlowTheorem.hasNowhereZeroGroupFlow_iff_hasNowhereZeroFlow"
+      module: "Solution"
+      status: "proved"
+      note: "Combines cardinality invariance (H <-> ZMod |H|) with integer lifting (ZMod |H| <-> |H|)."
+
+acknowledgements: >-
+  Built on Mathlib4 and Lean 4. The cycleRank definition follows the convention
+  in google-deepmind/formal-conjectures.

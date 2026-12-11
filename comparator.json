@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TutteFlowTheorem.card_groupFlow_eq_pow_cycleRank",
+    "TutteFlowTheorem.eval_flowPolynomial_card",
+    "TutteFlowTheorem.card_nowhereZeroGroupFlow_eq",
+    "TutteFlowTheorem.hasNowhereZeroGroupFlow_zmod_iff_hasNowhereZeroFlow",
+    "TutteFlowTheorem.hasNowhereZeroGroupFlow_iff_hasNowhereZeroFlow"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
